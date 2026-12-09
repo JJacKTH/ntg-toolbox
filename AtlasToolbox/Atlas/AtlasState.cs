@@ -24,6 +24,8 @@ namespace AtlasToolbox.Atlas
             _toggles = toggles;
         }
 
+        public static AtlasState Preview(string version) => new(version, new Dictionary<string, int>(StringComparer.Ordinal));
+
         public static AtlasState Read(string path)
         {
             StateDocument document = null;

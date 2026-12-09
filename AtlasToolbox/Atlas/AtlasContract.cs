@@ -13,6 +13,7 @@ namespace AtlasToolbox.Atlas
     {
         public static AtlasCatalog Catalog { get; private set; }
         public static AtlasState State { get; private set; }
+        public static bool IsPreview { get; private set; }
 
         /// <summary>Why this Atlas can't be used, for the log, when <see cref="Load"/> fails.</summary>
         public static string IncompatibleReason { get; private set; }
@@ -29,6 +30,15 @@ namespace AtlasToolbox.Atlas
         /// </summary>
         public static bool Load(string series)
         {
+            bool preview = Array.Exists(Environment.GetCommandLineArgs(), a => string.Equals(a, "--preview", StringComparison.OrdinalIgnoreCase))
+                || string.Equals(Environment.GetEnvironmentVariable("NTG_TOOLBOX_PREVIEW"), "1", StringComparison.Ordinal);
+            if (preview)
+            {
+                IsPreview = true;
+                Catalog = AtlasCatalog.Empty();
+                State = AtlasState.Preview($"{series}.0-preview");
+                return true;
+            }
             try
             {
                 if (!File.Exists(AtlasPaths.StateDocument)) throw new FileNotFoundException("Atlas has no state document; it is older than 0.6 or not installed.");
@@ -58,6 +68,7 @@ namespace AtlasToolbox.Atlas
         /// <summary>Reads the recorded choices again and tells everyone who shows them.</summary>
         public static void Refresh()
         {
+            if (IsPreview) return;
             try
             {
                 State = AtlasState.Read(AtlasPaths.StateDocument);
@@ -72,7 +83,7 @@ namespace AtlasToolbox.Atlas
         /// <summary>Follows changes to the state document, which Atlas replaces whole.</summary>
         public static void Watch()
         {
-            if (_watcher is not null) return;
+            if (IsPreview || _watcher is not null) return;
             _debounce = new Timer(_ => Refresh(), null, Timeout.Infinite, Timeout.Infinite);
             _watcher = new FileSystemWatcher(Path.GetDirectoryName(AtlasPaths.StateDocument), Path.GetFileName(AtlasPaths.StateDocument))
             {

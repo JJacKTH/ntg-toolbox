@@ -23,6 +23,8 @@ namespace AtlasToolbox.Atlas
             _toggles = toggles.ToDictionary(toggle => toggle.Name, StringComparer.Ordinal);
         }
 
+        public static AtlasCatalog Empty() => new AtlasCatalog([]);
+
         public static AtlasCatalog Load(string path)
         {
             CatalogDocument document;
