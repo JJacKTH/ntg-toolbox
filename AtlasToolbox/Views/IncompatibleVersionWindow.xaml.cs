@@ -41,7 +41,7 @@ namespace AtlasToolbox
 
         private void LoadText()
         {
-            IncompatibleVer.Text = App.GetValueFromItemList("IncompatibleVer") + ConfigurationManager.AppSettings.Get("AtlasVersion");
+            IncompatibleVer.Text = "เครื่องนี้ยังไม่ได้ติดตั้ง NTG OS หรือเวอร์ชันไม่รองรับ กรุณาติดตั้ง NTG OS ก่อนใช้งาน Toolbox";
         }
 
         /// <summary>

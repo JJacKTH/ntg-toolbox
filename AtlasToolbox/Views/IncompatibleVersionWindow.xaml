@@ -6,13 +6,13 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:AtlasToolbox"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="IncompatibleVersionWindow"
+    Title="NTG OS Toolbox"
     mc:Ignorable="d">
     <Window.SystemBackdrop>
         <MicaBackdrop Kind="Base" />
     </Window.SystemBackdrop>
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock x:Name="IncompatibleVer" FontSize="20" />
-        <HyperlinkButton HorizontalAlignment="Center" FontSize="20" NavigateUri="https://atlasos.net/docs/install/">https://atlasos.net/docs/install/</HyperlinkButton>
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+        <TextBlock x:Name="IncompatibleVer" FontSize="20" TextWrapping="Wrap" TextAlignment="Center" />
+        <HyperlinkButton HorizontalAlignment="Center" FontSize="18" NavigateUri="https://kodlnw.com">https://kodlnw.com</HyperlinkButton>
     </StackPanel>
 </Window>
