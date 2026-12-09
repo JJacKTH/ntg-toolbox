@@ -26,7 +26,7 @@
 		<AssemblyVersion>0.2.1</AssemblyVersion>
 		<FileVersion>0.2.1</FileVersion>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-		<PublishTrimmed>true</PublishTrimmed>
+		<PublishTrimmed>false</PublishTrimmed>
 		<TrimMode>partial</TrimMode>
 	</PropertyGroup>
   <ItemGroup>
@@ -56,7 +56,7 @@
     <None Remove="SoftwarePage.xaml" />
     <None Remove="Views\ContentDialogView.xaml" />
     <None Remove="Views\NewProfilePage.xaml" />
-	<TrimmerRootAssembly Include="AtlasToolbox" />
+	<TrimmerRootAssembly Include="NTGToolbox" />
 	<TrimmerRootAssembly Include="Microsoft.WinUI" />
   </ItemGroup>
 	<ItemGroup>
